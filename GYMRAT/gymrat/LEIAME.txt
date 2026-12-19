@@ -1,0 +1,137 @@
+GYMRAT - App pessoal de musculação (PWA)
+=============================================
+
+O que tem nesta pasta
+---------------------
+  index.html     O app inteiro (HTML, CSS e JavaScript em um arquivo só)
+  manifest.json  Nome, cores e ícones usados na instalação
+  sw.js          Service worker: guarda tudo no celular para funcionar offline
+  icons/         Ícone GYM do app (192, 512, maskable e apple-touch-icon)
+  fonts/         Fontes Inter e Barlow Condensed (licença livre SIL OFL),
+                 guardadas junto do app para funcionar offline
+  sounds/        Efeito "3, 2, 1, GO" do fim do descanso
+  LEIAME.txt     Este guia
+
+IMPORTANTE: para instalar e funcionar offline, o app precisa estar hospedado
+em um endereço HTTPS. Abrir o index.html direto do arquivo (file://) não ativa
+o modo offline nem a instalação. Abaixo há duas opções gratuitas.
+
+
+1. HOSPEDAR O APP (escolha uma opção)
+-------------------------------------
+
+OPÇÃO A - GitHub Pages (gratuito, recomendado)
+  1. Crie uma conta em https://github.com (se ainda não tiver).
+  2. Clique em "New repository". Dê um nome, por exemplo: gymrat.
+     Deixe como "Public" e clique em "Create repository".
+  3. Na página do repositório, clique em "uploading an existing file".
+  4. Arraste TODO o conteúdo desta pasta (index.html, manifest.json, sw.js,
+     LEIAME.txt e a pasta icons inteira). Confira que a pasta "icons" subiu
+     com os 4 arquivos PNG dentro.
+  5. Clique em "Commit changes".
+  6. Vá em Settings > Pages. Em "Branch", escolha "main" e a pasta "/ (root)".
+     Clique em "Save".
+  7. Aguarde 1 a 2 minutos. O endereço aparece no topo da página, no formato:
+     https://SEU-USUARIO.github.io/gymrat/
+
+OPÇÃO B - Netlify (arrastar e soltar)
+  1. Crie uma conta gratuita em https://app.netlify.com
+  2. Vá em "Add new site" > "Deploy manually".
+  3. Arraste a pasta inteira do app (a pasta que contém o index.html).
+  4. O Netlify gera um endereço HTTPS (você pode renomeá-lo em
+     Site configuration > Change site name).
+
+Qualquer outra hospedagem de arquivos estáticos com HTTPS também funciona
+(Cloudflare Pages, Vercel, servidor próprio). Os caminhos são relativos, então
+o app funciona tanto na raiz do site quanto dentro de uma subpasta.
+
+
+2. INSTALAR NO CELULAR
+----------------------
+
+ANDROID (Chrome)
+  1. Abra o endereço do app no Chrome, com internet.
+  2. Espere a página carregar por completo (alguns segundos).
+  3. Toque no menu (três pontinhos) > "Instalar app" ou
+     "Adicionar à tela inicial".
+  4. Confirme. O ícone "GYMRAT" aparece na tela inicial.
+
+iPHONE (Safari)
+  1. Abra o endereço do app no Safari (precisa ser o Safari).
+  2. Espere a página carregar por completo.
+  3. Toque no botão Compartilhar (quadrado com seta para cima).
+  4. Role e toque em "Adicionar à Tela de Início". Confirme em "Adicionar".
+  5. Abra o app SEMPRE pelo ícone da tela inicial.
+
+  Atenção no iPhone: o app instalado na tela inicial guarda os dados separado
+  do Safari. Se você registrar treinos no Safari e depois instalar, os dados
+  não aparecem no app instalado. Use sempre o ícone (ou exporte/importe o
+  backup para levar os dados de um para o outro).
+
+
+  Trocar o ícone de um app já instalado: o celular guarda o ícone antigo.
+  Apague o app da tela inicial e adicione de novo pelo navegador
+  (os dados ficam guardados se você usar o mesmo navegador e endereço;
+  por segurança, exporte um backup antes).
+
+
+3. TESTAR O MODO OFFLINE
+------------------------
+  1. Abra o app instalado uma vez com internet e espere carregar.
+  2. Feche o app, ative o modo avião e abra de novo.
+  3. Deve abrir normalmente. A partir daí ele não precisa de internet.
+
+
+4. USO NO DIA A DIA
+-------------------
+  - O app abre no treino do dia (segunda a sábado). Domingo mostra Descanso.
+    As abas no topo abrem qualquer outro dia.
+  - Toque no exercício (seta >) para abrir os campos de carga, repetições e
+    "Feita"; toque de novo para recolher.
+  - O cardio, no fim da lista, registra tipo, intensidade, tempo e se você
+    realizou ou não. Ele vai para o histórico junto com o treino.
+  - Carga e repetições vêm preenchidas com os valores da última vez.
+    Ajuste e toque no quadrado da direita (✓) ao terminar cada série.
+  - O ✓ inicia o cronômetro de descanso (vibra ao terminar; botões -15s,
+    +15s e Pular). Em superset, o primeiro exercício não tem descanso.
+  - Quando você bate o teto de repetições em todas as séries, aparece
+    "Hora de subir a carga (2 a 5%)".
+  - No fim, toque em "Finalizar treino" para salvar no histórico.
+  - O botão "Tela" no topo mantém a tela ligada durante o treino (onde o
+    navegador permitir; no iPhone exige iOS 16.4 ou mais recente).
+  - Vibração: funciona no Android. O iPhone não permite vibração por sites,
+    então lá o aviso é sonoro (ligue o som em Ajustes e tire do silencioso).
+
+
+5. BACKUP (IMPORTANTE)
+----------------------
+  Os dados ficam SÓ no celular. Se você desinstalar o app, limpar os dados do
+  navegador ou trocar de aparelho, eles se perdem.
+  - Em Ajustes > Exportar JSON (ou Compartilhar), salve o arquivo em lugar
+    seguro: e-mail, Google Drive, iCloud.
+  - Para restaurar: Ajustes > Importar JSON e escolha o arquivo.
+    A importação substitui os dados atuais do aparelho.
+  Sugestão: exporte um backup toda semana.
+
+
+6. EDITAR OS EXERCÍCIOS
+-----------------------
+  - Pelo app: Ajustes > Editar exercícios. Dá para trocar nome, séries,
+    repetições e descanso. "Restaurar padrão" desfaz as edições do dia.
+  - Pelo código: abra o index.html em um editor de texto. O objeto TREINOS
+    fica logo no topo do script, com um comentário explicando cada campo.
+    Ali você pode incluir, remover ou reordenar exercícios.
+    Não mude o "id" de um exercício que já tem histórico, senão o histórico
+    e o "Última vez" deixam de ligar com ele.
+
+
+7. PUBLICAR UMA ATUALIZAÇÃO
+---------------------------
+  1. Edite os arquivos que quiser (por exemplo, o index.html).
+  2. Abra o sw.js e mude a versão na constante, por exemplo:
+       const CACHE_VERSION = 'v1.0.0';   ->   const CACHE_VERSION = 'v1.0.1';
+     Sem essa mudança o celular continua usando a versão antiga guardada.
+  3. Suba os arquivos de novo na hospedagem.
+  4. Ao abrir o app com internet, aparece "Nova versão disponível, toque para
+     atualizar". Toque e o app recarrega já atualizado. Seus dados são
+     mantidos.
